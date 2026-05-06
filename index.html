@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.5 Years Anniversary - Our Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Mitr:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* --- 1. SETUP --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #ffeef2;
+            font-family: 'Mitr', sans-serif;
+            overflow: hidden; 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- 2. FLOATING HEARTS --- */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            animation: floatUp linear forwards;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- 3. SLIDE SYSTEM (Responsive) --- */
+        .slide-container {
+            width: 90%; /* เปลี่ยนจาก 1280px */
+            max-width: 1100px; 
+            height: 85vh; /* ปรับให้พอดีหน้าจอแนวตั้ง */
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(251, 113, 133, 0.3);
+            position: relative;
+            z-index: 10;
+            display: none; 
+            overflow-y: auto; /* ให้เลื่อนดูในสไลด์ได้ถ้าเนื้อหาเยอะ */
+            border: 6px solid #fecdd3;
+            animation: fadeIn 0.8s ease-out;
+            padding: 20px;
+        }
+
+        .slide-container.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- 4. NAVIGATION (Adjusted for Mobile) --- */
+        .nav-btn {
+            position: fixed;
+            bottom: 15px;
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Mitr', sans-serif;
+            font-size: 16px;
+            z-index: 100;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .prev { left: 15px; }
+        .next { right: 15px; }
+
+        /* --- 5. CONTENT STYLES --- */
+        h1 { font-family: 'Comfortaa', cursive; color: #ff4d6d; font-size: 45px; text-align: center; }
+        h2.slide-title { font-size: 24px; color: #be123c; margin-bottom: 20px; text-align: center; }
+        
+        .two-column { 
+            display: flex; 
+            flex-direction: column; /* มือถือเรียงลงมา */
+            gap: 20px; 
+            width: 100%; 
+            align-items: center; 
+        }
+
+        .image-wrapper { 
+            width: 100%;
+            height: 250px; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            border: 6px solid white; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .text-content { font-size: 18px; line-height: 1.5; color: #4c0519; text-align: center; }
+        
+        .quote-box {
+            background: #fff1f2;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 6px solid #ff4d6d;
+            width: 100%;
+        }
+        .quote-text { font-size: 20px; color: #e11d48; font-weight: 500; line-height: 1.4; }
+
+        .date-badge {
+            background: #ff4d6d;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 18px;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        /* --- 6. TABLET & DESKTOP (ขยายหน้าจอ) --- */
+        @media (min-width: 768px) {
+            .slide-container { padding: 50px; height: 720px; width: 85%; }
+            .two-column { flex-direction: row; gap: 50px; }
+            h1 { font-size: 80px; }
+            h2.slide-title { font-size: 40px; }
+            .text-content { font-size: 26px; text-align: left; }
+            .image-wrapper { height: 400px; }
+            .quote-text { font-size: 32px; }
+            .nav-btn { bottom: 30px; font-size: 18px; }
+            .prev { left: 40px; }
+            .next { right: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartContainer"></div>
+
+    <div class="slide-container active" id="slide1">
+        <h1>SURPRISE!</h1>
+        <h2 style="font-size: 22px; color: #be123c; margin-top: 10px;">อาโหลลลล... มีคนรออยู่รึเปล่านะ? ❤️</h2>
+        <p style="font-size: 16px; margin-top: 20px; color: #ff8fa3;">(กดปุ่ม "ถัดไป" เพื่อดูเซอร์ไพรส์)</p>
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">จุดเริ่มต้นของเรา</h2>
+        <div class="two-column">
+            <div class="image-wrapper">
+                <img src="IMG_3007.jpg" alt="Memory 1">
+            </div>
+            <div class="text-content">
+                <p>จำได้มั้ยย? 3 พ.ย. 67</p>
+                <p style="margin-top: 10px; font-size: 16px;">วันแรกที่เราตกลงจะเดินไปด้วยกัน... จากวันนั้นจนถึงวันนี้ ทุกอย่างยังชัดเจนในใจเค้าเสมอ</p>
+                <div class="date-badge">1 ปี 6 เดือน แล้วนะ</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide3">
+        <div class="quote-box">
+            <p class="quote-text">
+                "อาโหลลลล ที่เงียบไปไม่ได้ลืมนะ <br>
+                แต่เค้าตั้งใจจะเซอร์ไพรส์แทนนน <br>
+                สุขสันต์วันครบรอบ 1 ปี 6 เดือนนะคะบี๋ๆ <br>
+                ขอบคุณที่อยู่ข้างกันมาตลอดน้าา <br>
+                อยู่ด้วยกันไปนานๆเลยนะะะ"
+            </p>
+        </div>
+        <div class="two-column" style="margin-top: 20px;">
+             <div class="image-wrapper" style="height: 180px;">
+                <img src="IMG_3108.jpg" alt="Memory 2">
+            </div>
+             <div class="image-wrapper" style="height: 180px;">
+                <img src="IMG_8045.jpg" alt="Memory 3">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide4">
+        <i class="fa-solid fa-heart" style="font-size: 60px; color: #ff4d6d; margin-bottom: 20px;"></i>
+        <h1 style="font-size: 36px;">Forever & Always</h1>
+        <p style="font-size: 20px; color: #be123c;">Love You More Than Code.</p>
+        <p style="margin-top: 30px; color: #ff8fa3; font-size: 14px;">3 พ.ย. 67 — ∞</p>
+    </div>
+
+    <button class="nav-btn prev" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i> ย้อนกลับ</button>
+    <button class="nav-btn next" onclick="changeSlide(1)">ถัดไป <i class="fa-solid fa-chevron-right"></i></button>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 4;
+
+        function changeSlide(direction) {
+            document.getElementById(`slide${currentSlide}`).classList.remove('active');
+            currentSlide += direction;
+            if (currentSlide > totalSlides) currentSlide = 1;
+            if (currentSlide < 1) currentSlide = totalSlides;
+            document.getElementById(`slide${currentSlide}`).classList.add('active');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowRight") changeSlide(1);
+            if (e.key === "ArrowLeft") changeSlide(-1);
+        });
+
+        function createHeart() {
+            const container = document.getElementById('heartContainer');
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            const colors = ['#ff4d6d', '#ff8fa3', '#ffb3c1', '#f43f5e', '#fb7185'];
+            const icons = ['❤️', '💖', '💗', '💓', '💕'];
+            heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            const duration = Math.random() * 3 + 4 + 's';
+            heart.style.animationDuration = duration;
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
